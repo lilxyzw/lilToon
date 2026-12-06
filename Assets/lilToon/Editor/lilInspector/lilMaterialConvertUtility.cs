@@ -309,7 +309,7 @@ namespace lilToon
                 liteMaterial.SetFloat("_OutlineStencilZFail",       outlineStencilZFail.floatValue);
             }
 
-            var bakedMatCap = AutoBakeMatCap(liteMaterial);
+            var bakedMatCap = AutoBakeMatCap(material);
             if(bakedMatCap != null)
             {
                 liteMaterial.SetTexture("_MatCapTex",               bakedMatCap);
@@ -319,7 +319,7 @@ namespace lilToon
                 liteMaterial.SetFloat("_MatCapPerspective",         matcapPerspective.floatValue);
                 liteMaterial.SetFloat("_MatCapVRParallaxStrength",  matcapVRParallaxStrength.floatValue);
                 if(matcapBlendMode.floatValue == 3) liteMaterial.SetFloat("_MatCapMul", useMatCap.floatValue);
-                else                                liteMaterial.SetFloat("_MatCapMul", useMatCap.floatValue);
+                else                                liteMaterial.SetFloat("_MatCapMul", 0.0f);
             }
 
             liteMaterial.SetFloat("_UseRim",                    useRim.floatValue);
