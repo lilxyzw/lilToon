@@ -11,12 +11,7 @@
             #pragma vertex vert
             #pragma fragment frag
 
-            // For some reason, using struct appdata from lil_common_appdata doesn't work as a workaround...
-            //#include "Includes/lil_pipeline_brp.hlsl"
-            //#include "Includes/lil_common.hlsl"
-            //#include "Includes/lil_common_appdata.hlsl"
-
-
+            // Keep this UV retention pass independent of the pipeline headers.
             struct appdata
             {
                 float2 uv : TEXCOORD0;
