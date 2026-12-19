@@ -54,7 +54,7 @@ msgid "sStrength"
 msgstr "강도"
 
 msgid "sStrengthMask"
-msgstr "마스크와 강도"
+msgstr "마스크 및 강도"
 
 msgid "sStrengthR"
 msgstr "강도 (R)"
@@ -78,7 +78,7 @@ msgid "sMask"
 msgstr "마스크"
 
 msgid "sMaskType"
-msgstr "마스크 타입"
+msgstr "마스크 유형"
 
 msgid "sBlendR"
 msgstr "혼합 (R)"
@@ -111,22 +111,22 @@ msgid "sBorderRGB"
 msgstr "범위 (RGB = 1st/2nd/3rd)"
 
 msgid "sBlur"
-msgstr "흐림"
+msgstr "블러"
 
 msgid "sBlurR"
-msgstr "흐림 (R)"
+msgstr "블러 (R)"
 
 msgid "sBlurRGB"
-msgstr "흐림 (RGB = 1st/2nd/3rd)"
+msgstr "블러 (RGB = 1st/2nd/3rd)"
 
 msgid "sBlurMask"
-msgstr "흐림 효과 마스크"
+msgstr "블러 마스크"
 
 msgid "sAlphaR"
 msgstr "알파 (R)"
 
 msgid "sMainColorPower"
-msgstr "메인 컬러의 강도"
+msgstr "메인 컬러 강도"
 
 msgid "Cubemap Fallback"
 msgstr "큐브맵 폴백"
@@ -195,7 +195,7 @@ msgid "sMirrorMode"
 msgstr "미러 모드"
 
 msgid "sMirrorModeNormal"
-msgstr "보통"
+msgstr "일반"
 
 msgid "sMirrorModeFlip"
 msgstr "반전"
@@ -207,16 +207,16 @@ msgid "sMirrorModeRight"
 msgstr "오른쪽만"
 
 msgid "sMirrorModeRightFlip"
-msgstr "오른쪽만 · 반전"
+msgstr "오른쪽만·반전"
 
 msgid "sCopyMode"
 msgstr "복제 모드"
 
 msgid "sCopyModeNormal"
-msgstr "보통"
+msgstr "일반"
 
 msgid "sCopyModeSymmetry"
-msgstr "대칭"
+msgstr "좌우 대칭"
 
 msgid "sCopyModeFlip"
 msgstr "반전"
@@ -261,7 +261,7 @@ msgid "sNormalStrength"
 msgstr "노멀 맵 강도"
 
 msgid "sColorAlphaZeroWarn"
-msgstr "이 속성을 활성화하려면 알파 값을 높이세요."
+msgstr "이 프로퍼티를 활성화하려면 알파 값을 높이세요."
 
 msgid "sApplyTransparency"
 msgstr "투명도 적용"
@@ -270,13 +270,13 @@ msgid "sVRParallaxStrength"
 msgstr "VR 패럴랙스 강도"
 
 msgid "sShadowMask"
-msgstr "그림자 영향도"
+msgstr "그림자에서 비활성화"
 
 msgid "sBackfaceMask"
-msgstr "뒷면에서는 비활성화"
+msgstr "뒷면에서 비활성화"
 
 msgid "sRandomize"
-msgstr "임의화"
+msgstr "랜덤화"
 
 msgid " (Size)"
 msgstr " (크기)"
@@ -330,7 +330,7 @@ msgid "sRenderingModeRefraction"
 msgstr "[고부하] 굴절"
 
 msgid "sRenderingModeRefractionBlur"
-msgstr "[고부하] 굴절 흐림"
+msgstr "[고부하] 굴절 블러"
 
 msgid "sRenderingModeFur"
 msgstr "[고부하] 퍼"
@@ -357,7 +357,7 @@ msgid "sTransparentModeTwoPass"
 msgstr "2 패스"
 
 msgid "sColorType"
-msgstr "컬러 타입"
+msgstr "컬러 유형"
 
 msgid "sColorTypeNormal"
 msgstr "일반"
@@ -369,7 +369,7 @@ msgid "sAsOverlay"
 msgstr "오버레이로 사용"
 
 msgid "sCutoff"
-msgstr "컷오프"
+msgstr "컷오프 (완전 투명 범위)"
 
 msgid "sSubpassCutoff"
 msgstr "서브패스 컷오프 (완전 투명 범위)"
@@ -381,13 +381,13 @@ msgid "sCullMode"
 msgstr "컬링 모드"
 
 msgid "sCullModeOff"
-msgstr "Off"
+msgstr "Off (양면 렌더링)"
 
 msgid "sCullModeFront"
-msgstr "Front"
+msgstr "Front (뒷면만 렌더링)"
 
 msgid "sCullModeBack"
-msgstr "Back"
+msgstr "Back (앞면만 렌더링)"
 
 msgid "sFlipBackfaceNormal"
 msgstr "뒷면 노멀 반전"
@@ -414,7 +414,7 @@ msgid "Max Value"
 msgstr "최댓값"
 
 msgid "sSimpleStencilSettings"
-msgstr "간이 스텐실 설정"
+msgstr "간단 스텐실 설정"
 
 msgid "sStencilModeNormal"
 msgstr "일반"
@@ -444,7 +444,7 @@ msgid "sTransparentPresetsCutoutAndTransparent"
 msgstr "컷아웃 및 반투명"
 
 msgid "sTransparentPresetsFadeStencil"
-msgstr "페이드 스텐실"
+msgstr "반투명 스텐실"
 
 msgid "sOutType"
 msgstr "출력 유형"
@@ -477,7 +477,7 @@ msgid "sLightDirectionOverride"
 msgstr "라이트 방향 오버라이드"
 
 msgid "sObjectFollowing"
-msgstr "오브젝트의 방향 추종"
+msgstr "오브젝트 방향 추종"
 
 msgid "sDirectionalLightStrength"
 msgstr "[HDRP] 디렉셔널 라이트 강도"
@@ -501,7 +501,7 @@ msgid "sHelpRenderingTransparent"
 msgstr "반투명 머티리얼끼리 겹치면 한쪽이 보이지 않을 수 있습니다. 이 경우 앞쪽 머티리얼의 Render Queue 값을 높이세요."
 
 msgid "sHelpRenderingFur"
-msgstr "퍼포먼스를 위해 퍼에 적용되는 기능이 제한되어 있습니다."
+msgstr "부하를 줄이기 위해 퍼에 적용되는 기능이 제한되어 있습니다."
 
 msgid "sHelpTransparentForWorld"
 msgstr "반투명 머티리얼에서 Render Queue를 2999 이하로 설정하면 뒤쪽에 있는 다른 머티리얼이 보이지 않아 의상이나 헤어가 사라지는 등의 문제가 발생할 수 있습니다. 월드용이라면 3000 이상으로 설정하거나 ZWrite를 끄는 것을 권장합니다."
@@ -591,7 +591,7 @@ msgid "sMainColorSetting"
 msgstr "메인 컬러 / 불투명도 설정"
 
 msgid "sMainColorSettingSimple"
-msgstr "메인 컬러 / 불투명도 설정"
+msgstr "메인 컬러 / 불투명도 설정 (색상 변경)"
 
 msgid "sMainColorTips"
 msgstr "색상과 투명도를 설정할 수 있습니다."
@@ -621,7 +621,7 @@ msgid "sAlphaMask"
 msgstr "알파 마스크"
 
 msgid "sAlphaMaskWarnOpaque"
-msgstr "알파 마스크를 사용하려면 '렌더링 모드'를 컷아웃 또는 반투명으로 변경해야 합니다."
+msgstr "알파 마스크를 사용하려면 \"렌더링 모드\"를 컷아웃 또는 반투명으로 변경해야 합니다."
 
 msgid "sAlphaMaskModeNone"
 msgstr "없음"
@@ -696,7 +696,7 @@ msgid "sDirectivity"
 msgstr "지향성"
 
 msgid "sViewDirectionStrength"
-msgstr "뷰 방향의 영향도"
+msgstr "뷰 방향 영향도"
 
 msgid "sOutlineSetting"
 msgstr "윤곽선 설정"
@@ -711,7 +711,7 @@ msgid "sHighlight"
 msgstr "하이라이트"
 
 msgid "sWidth"
-msgstr "마스크와 굵기"
+msgstr "마스크 및 굵기"
 
 msgid "sWidthR"
 msgstr "굵기 (R)"
@@ -729,10 +729,10 @@ msgid "Z Bias"
 msgstr "Z Bias"
 
 msgid "sDeleteMesh0"
-msgstr "굵기 0의 버텍스 삭제"
+msgstr "굵기가 0인 버텍스 삭제"
 
 msgid "sDisableInVR"
-msgstr "VR에서 사용 안 함"
+msgstr "VR에서 숨기기"
 
 msgid "sRefractionSetting"
 msgstr "굴절 설정"
@@ -798,10 +798,10 @@ msgid "sTessellationFactor"
 msgstr "최대 분할 수"
 
 msgid "sRimShadeSetting"
-msgstr "림쉐이드"
+msgstr "림셰이드"
 
 msgid "RimShade"
-msgstr "림쉐이드"
+msgstr "림셰이드"
 
 msgid "sEmissionSetting"
 msgstr "발광 설정"
@@ -819,7 +819,7 @@ msgid "sBlinkStrength"
 msgstr "블링크 강도"
 
 msgid "sBlinkType"
-msgstr "블링크 타입"
+msgstr "블링크 유형"
 
 msgid "sBlinkSpeed"
 msgstr "블링크 속도"
@@ -918,16 +918,16 @@ msgid "sAudioLinkBandTreble"
 msgstr "고음"
 
 msgid "sAudioLinkStartPosition"
-msgstr "시작 위치"
+msgstr "시작점"
 
 msgid "sAudioLinkMovingVector"
 msgstr "이동 방향"
 
 msgid "sAudioLinkNormalStrength"
-msgstr "법선 방향의 강도"
+msgstr "노멀 방향 강도"
 
 msgid "sAudioLinkAsLocal"
-msgstr "로컬"
+msgstr "로컬로 사용"
 
 msgid "sAudioLinkLocalMap"
 msgstr "로컬 맵"
@@ -948,7 +948,7 @@ msgid "sDissolveTips"
 msgstr "머티리얼이 녹는 듯한 효과를 설정할 수 있습니다."
 
 msgid "sDissolveWarnOpaque"
-msgstr "디졸브를 사용하려면 '렌더링 모드'를 컷아웃 또는 반투명으로 변경해야 합니다."
+msgstr "디졸브를 사용하려면 \"렌더링 모드\"를 컷아웃 또는 반투명으로 변경해야 합니다."
 
 msgid "sDissolveMode"
 msgstr "디졸브 모드"
@@ -999,7 +999,7 @@ msgid "sKeys"
 msgstr "키"
 
 msgid "sNormalMapReflection"
-msgstr "노멀 맵 광택 설정"
+msgstr "노멀 맵·광택 설정"
 
 msgid "sNormalMapSetting"
 msgstr "노멀 맵 설정"
@@ -1050,10 +1050,10 @@ msgid "sReflectance"
 msgstr "반사율"
 
 msgid "sSpecularMode"
-msgstr "광택 타입"
+msgstr "광택 유형"
 
 msgid "sSpecularNone"
-msgstr "무효"
+msgstr "없음"
 
 msgid "sSpecularReal"
 msgstr "리얼"
@@ -1062,7 +1062,7 @@ msgid "sSpecularToon"
 msgstr "툰"
 
 msgid "sMultiLightSpecular"
-msgstr "복수 라이트에서 광택 생성"
+msgstr "여러 라이트에서 광택 생성"
 
 msgid "sApplyReflection"
 msgstr "환경광 반사"
@@ -1080,13 +1080,13 @@ msgid "sBlendUV1"
 msgstr "UV1 혼합"
 
 msgid "sMatCapZRotCancel"
-msgstr "Z축 회전 취소"
+msgstr "Z축 회전 상쇄"
 
 msgid "sFixPerspective"
 msgstr "원근 보정"
 
 msgid "sHelpMatCapBlending"
-msgstr "곱하기 모드에서는 '라이트 밝기 반영' 값을 0으로 설정하세요."
+msgstr "곱하기 모드에서는 \"라이트 밝기 반영\" 값을 0으로 설정하세요."
 
 msgid "sMatCapCustomNormal"
 msgstr "커스텀 노멀 맵"
@@ -1101,7 +1101,7 @@ msgid "sFresnelPower"
 msgstr "프레넬 강도"
 
 msgid "sRimLightDirection"
-msgstr "라이트 방향의 영향도"
+msgstr "라이트 방향 영향도"
 
 msgid "sRimDirectionRange"
 msgstr "다이렉트 라이트 범위"
@@ -1215,7 +1215,7 @@ msgid "sRenderingReset"
 msgstr "렌더링 설정 초기화"
 
 msgid "sLightBakeSetting"
-msgstr "라이트 베이크"
+msgstr "라이트 베이크 설정"
 
 msgid "sOptimization"
 msgstr "최적화"
@@ -1227,7 +1227,7 @@ msgid "sCustomProperties"
 msgstr "커스텀 프로퍼티"
 
 msgid "sCustomPropertiesTips"
-msgstr "사용자가 추가한 속성이 표시됩니다."
+msgstr "사용자가 추가한 프로퍼티가 표시됩니다."
 
 msgid "sBake"
 msgstr "베이크"
@@ -1260,7 +1260,7 @@ msgid "sConvertMulti"
 msgstr "lilToonMulti로 변환"
 
 msgid "sConvertMToon"
-msgstr "MToon (VRM)로 변환"
+msgstr "MToon (VRM)으로 변환"
 
 msgid "sOptimizeForEvents"
 msgstr "이벤트 제출용 최적화"
@@ -1296,7 +1296,7 @@ msgid "sReset"
 msgstr "초기화"
 
 msgid "sOpenManual"
-msgstr "매뉴얼 표시"
+msgstr "매뉴얼 열기"
 
 msgid "sFixNow"
 msgstr "자동 수정"
@@ -1359,7 +1359,7 @@ msgid "sDialogImportPackage"
 msgstr "UPM 버전의 lilToon이 이미 임포트되어 있습니다. unitypackage 버전 임포트를 계속 진행하시겠습니까? (스크립트 오류 등이 발생할 수 있습니다.)"
 
 msgid "sWarnOptimiseMeshData"
-msgstr "Unity 버그로 인해 필요한 버텍스 데이터까지 삭제될 수 있습니다. 문제가 발생하면 'Project Settings/Player/Optimize Mesh Data'를 끄세요."
+msgstr "Unity 버그로 인해 필요한 버텍스 데이터까지 삭제될 수 있습니다. 문제가 발생하면 \"Project Settings/Player/Optimize Mesh Data\"를 끄세요."
 
 msgid "sPresets"
 msgstr "프리셋"
@@ -1371,7 +1371,7 @@ msgid "sPresetIsMaterial"
 msgstr "현재 선택한 항목은 머티리얼이 아닙니다."
 
 msgid "sPresetRefresh"
-msgstr "목록 업데이트"
+msgstr "목록 새로고침"
 
 msgid "sPresetSave"
 msgstr "프리셋 저장"
@@ -1440,7 +1440,7 @@ msgid "sPresetShadowBorder"
 msgstr "그림자 AO"
 
 msgid "sPresetShadowBlur"
-msgstr "그림자 흐림"
+msgstr "그림자 블러"
 
 msgid "sPresetShadowStrength"
 msgstr "그림자 마스크"
@@ -1461,7 +1461,7 @@ msgid "sPresetEmissionGrad"
 msgstr "발광 그라데이션"
 
 msgid "sPresetEmission2Color"
-msgstr "발광 2nd 색상"
+msgstr "발광색 2nd"
 
 msgid "sPresetEmission2Mask"
 msgstr "발광 2nd 마스크"
@@ -1536,16 +1536,16 @@ msgid "sSettingTexOutlineColor"
 msgstr "윤곽선 색상 텍스처"
 
 msgid "sSettingDefaultValue"
-msgstr "초기값 (Fix Lighting 및 라이팅 프리셋에 사용)"
+msgstr "기본값 (Fix Lighting 및 라이팅 프리셋에 사용)"
 
 msgid "sSettingBuildSizeOptimization"
 msgstr "빌드 크기 최적화 (모든 머티리얼 공통)"
 
 msgid "sSettingApplyShadowFA"
-msgstr "ForwardAdd로 그림자 활성화"
+msgstr "ForwardAdd 패스에서 그림자 활성화"
 
 msgid "sSettingUseForwardAdd"
-msgstr "ForwardAdd 사용"
+msgstr "ForwardAdd 패스 사용"
 
 msgid "sSettingUseForwardAddShadow"
 msgstr "ForwardAdd 패스에서 그림자 받기"
@@ -1668,7 +1668,7 @@ msgid "sHelp"
 msgstr "도움말"
 
 msgid "sCommonProblems"
-msgstr "일반적인 문제"
+msgstr "자주 묻는 질문"
 
 msgid "sUtilGif2AtlasPow2"
 msgstr "텍스처 해상도를 2의 거듭제곱에 맞추시겠습니까?"
