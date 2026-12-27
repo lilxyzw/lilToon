@@ -112,17 +112,19 @@ namespace lilToon.External
 
         private static AnimationClip[] GetAnimationClips(params GameObject[] gameObjects)
         {
-            // Shared motions and overlapping controllers can expose the same clip many times.
-            var clips = new HashSet<AnimationClip>();
-            foreach(var gameObject in gameObjects) CollectAnimationClips(gameObject, clips);
-            return clips.ToArray();
+            // Shared motions and overlapping controllers may expose the same clip repeatedly.
+            // Keep the first occurrence without relying on hash set iteration order.
+            var seen = new HashSet<AnimationClip>();
+            return gameObjects.SelectMany(GetAnimationClipsFromGameObject).Where(seen.Add).ToArray();
         }
 
-        private static void CollectAnimationClips(GameObject gameObject, HashSet<AnimationClip> clips)
+        private static IEnumerable<AnimationClip> GetAnimationClipsFromGameObject(GameObject gameObject)
         {
+            var clips = new List<AnimationClip>();
+
             foreach(var animator in gameObject.GetComponentsInChildren<Animator>(true))
             {
-                if(animator.runtimeAnimatorController != null) clips.UnionWith(animator.runtimeAnimatorController.animationClips);
+                if(animator.runtimeAnimatorController != null) clips.AddRange(animator.runtimeAnimatorController.animationClips);
             }
 
             #if LILTOON_VRCSDK3_AVATARS
@@ -130,13 +132,13 @@ namespace lilToon.External
                 {
                     foreach(var layer in descriptor.specialAnimationLayers)
                     {
-                        if(layer.animatorController != null) clips.UnionWith(layer.animatorController.animationClips);
+                        if(layer.animatorController != null) clips.AddRange(layer.animatorController.animationClips);
                     }
                     if(descriptor.customizeAnimationLayers)
                     {
                         foreach(var layer in descriptor.baseAnimationLayers)
                         {
-                            if(layer.animatorController != null) clips.UnionWith(layer.animatorController.animationClips);
+                            if(layer.animatorController != null) clips.AddRange(layer.animatorController.animationClips);
                         }
                     }
                 }
@@ -147,18 +149,20 @@ namespace lilToon.External
                     {
                         var overridesSitting = new List<KeyValuePair<AnimationClip, AnimationClip>>(descriptor.CustomSittingAnims.overridesCount);
                         descriptor.CustomSittingAnims.GetOverrides(overridesSitting);
-                        clips.UnionWith(overridesSitting.Select(p => p.Key));
-                        clips.UnionWith(overridesSitting.Select(p => p.Value));
+                        clips.AddRange(overridesSitting.Select(p => p.Key));
+                        clips.AddRange(overridesSitting.Select(p => p.Value));
                     }
                     if(descriptor.CustomStandingAnims != null)
                     {
                         var overridesStanding = new List<KeyValuePair<AnimationClip, AnimationClip>>(descriptor.CustomStandingAnims.overridesCount);
                         descriptor.CustomStandingAnims.GetOverrides(overridesStanding);
-                        clips.UnionWith(overridesStanding.Select(p => p.Key));
-                        clips.UnionWith(overridesStanding.Select(p => p.Value));
+                        clips.AddRange(overridesStanding.Select(p => p.Key));
+                        clips.AddRange(overridesStanding.Select(p => p.Value));
                     }
                 }
             #endif
+
+            return clips;
         }
 
         // Debug
