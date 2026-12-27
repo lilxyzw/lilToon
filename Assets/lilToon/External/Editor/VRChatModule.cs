@@ -56,7 +56,7 @@ namespace lilToon.External
                 if(!shaderSetting.isOptimizeInNDMF && callerMethod.DeclaringType.FullName == "nadena.dev.ndmf.ApplyOnPlay") return true;
 
                 var materials = GetMaterialsFromGameObject(avatarGameObject);
-                var clips = GetAnimationClipsFromGameObject(avatarGameObject);
+                var clips = GetAnimationClips(avatarGameObject);
                 lilToonSetting.SetShaderSettingBeforeBuild(materials, clips);
                 lilMaterialUtils.SetupMultiMaterial(materials, clips);
             }
@@ -81,7 +81,7 @@ namespace lilToon.External
                 if(!shaderSetting.isOptimizeInNDMF && callerMethod.DeclaringType.FullName == "nadena.dev.ndmf.ApplyOnPlay") return true;
 
                 var materials = avatarGameObjects.SelectMany(a => GetMaterialsFromGameObject(a)).ToArray();
-                var clips = avatarGameObjects.SelectMany(a => GetAnimationClipsFromGameObject(a)).ToArray();
+                var clips = GetAnimationClips(avatarGameObjects);
                 lilToonSetting.SetShaderSettingBeforeBuild(materials, clips);
                 lilMaterialUtils.SetupMultiMaterial(materials, clips);
             }
@@ -110,7 +110,15 @@ namespace lilToon.External
             return materials.Where(m => m != null).ToArray();
         }
 
-        private static AnimationClip[] GetAnimationClipsFromGameObject(GameObject gameObject)
+        private static AnimationClip[] GetAnimationClips(params GameObject[] gameObjects)
+        {
+            // Shared motions and overlapping controllers may expose the same clip repeatedly.
+            // Keep the first occurrence without relying on hash set iteration order.
+            var seen = new HashSet<AnimationClip>();
+            return gameObjects.SelectMany(GetAnimationClipsFromGameObject).Where(seen.Add).ToArray();
+        }
+
+        private static IEnumerable<AnimationClip> GetAnimationClipsFromGameObject(GameObject gameObject)
         {
             var clips = new List<AnimationClip>();
 
@@ -154,7 +162,7 @@ namespace lilToon.External
                 }
             #endif
 
-            return clips.ToArray();
+            return clips;
         }
 
         // Debug
