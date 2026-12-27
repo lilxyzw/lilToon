@@ -56,7 +56,7 @@ namespace lilToon.External
                 if(!shaderSetting.isOptimizeInNDMF && callerMethod.DeclaringType.FullName == "nadena.dev.ndmf.ApplyOnPlay") return true;
 
                 var materials = GetMaterialsFromGameObject(avatarGameObject);
-                var clips = GetAnimationClipsFromGameObject(avatarGameObject);
+                var clips = GetAnimationClips(avatarGameObject);
                 lilToonSetting.SetShaderSettingBeforeBuild(materials, clips);
                 lilMaterialUtils.SetupMultiMaterial(materials, clips);
             }
@@ -81,7 +81,7 @@ namespace lilToon.External
                 if(!shaderSetting.isOptimizeInNDMF && callerMethod.DeclaringType.FullName == "nadena.dev.ndmf.ApplyOnPlay") return true;
 
                 var materials = avatarGameObjects.SelectMany(a => GetMaterialsFromGameObject(a)).ToArray();
-                var clips = avatarGameObjects.SelectMany(a => GetAnimationClipsFromGameObject(a)).ToArray();
+                var clips = GetAnimationClips(avatarGameObjects);
                 lilToonSetting.SetShaderSettingBeforeBuild(materials, clips);
                 lilMaterialUtils.SetupMultiMaterial(materials, clips);
             }
@@ -110,13 +110,19 @@ namespace lilToon.External
             return materials.Where(m => m != null).ToArray();
         }
 
-        private static AnimationClip[] GetAnimationClipsFromGameObject(GameObject gameObject)
+        private static AnimationClip[] GetAnimationClips(params GameObject[] gameObjects)
         {
-            var clips = new List<AnimationClip>();
+            // Shared motions and overlapping controllers can expose the same clip many times.
+            var clips = new HashSet<AnimationClip>();
+            foreach(var gameObject in gameObjects) CollectAnimationClips(gameObject, clips);
+            return clips.ToArray();
+        }
 
+        private static void CollectAnimationClips(GameObject gameObject, HashSet<AnimationClip> clips)
+        {
             foreach(var animator in gameObject.GetComponentsInChildren<Animator>(true))
             {
-                if(animator.runtimeAnimatorController != null) clips.AddRange(animator.runtimeAnimatorController.animationClips);
+                if(animator.runtimeAnimatorController != null) clips.UnionWith(animator.runtimeAnimatorController.animationClips);
             }
 
             #if LILTOON_VRCSDK3_AVATARS
@@ -124,13 +130,13 @@ namespace lilToon.External
                 {
                     foreach(var layer in descriptor.specialAnimationLayers)
                     {
-                        if(layer.animatorController != null) clips.AddRange(layer.animatorController.animationClips);
+                        if(layer.animatorController != null) clips.UnionWith(layer.animatorController.animationClips);
                     }
                     if(descriptor.customizeAnimationLayers)
                     {
                         foreach(var layer in descriptor.baseAnimationLayers)
                         {
-                            if(layer.animatorController != null) clips.AddRange(layer.animatorController.animationClips);
+                            if(layer.animatorController != null) clips.UnionWith(layer.animatorController.animationClips);
                         }
                     }
                 }
@@ -141,20 +147,18 @@ namespace lilToon.External
                     {
                         var overridesSitting = new List<KeyValuePair<AnimationClip, AnimationClip>>(descriptor.CustomSittingAnims.overridesCount);
                         descriptor.CustomSittingAnims.GetOverrides(overridesSitting);
-                        clips.AddRange(overridesSitting.Select(p => p.Key));
-                        clips.AddRange(overridesSitting.Select(p => p.Value));
+                        clips.UnionWith(overridesSitting.Select(p => p.Key));
+                        clips.UnionWith(overridesSitting.Select(p => p.Value));
                     }
                     if(descriptor.CustomStandingAnims != null)
                     {
                         var overridesStanding = new List<KeyValuePair<AnimationClip, AnimationClip>>(descriptor.CustomStandingAnims.overridesCount);
                         descriptor.CustomStandingAnims.GetOverrides(overridesStanding);
-                        clips.AddRange(overridesStanding.Select(p => p.Key));
-                        clips.AddRange(overridesStanding.Select(p => p.Value));
+                        clips.UnionWith(overridesStanding.Select(p => p.Key));
+                        clips.UnionWith(overridesStanding.Select(p => p.Value));
                     }
                 }
             #endif
-
-            return clips.ToArray();
         }
 
         // Debug
